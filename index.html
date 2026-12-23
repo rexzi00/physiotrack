@@ -1,0 +1,363 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PhysioTrack | Physiotherapy Toolkit</title>
+<style>
+:root {
+  --blue:#1769aa;
+  --dark:#14283f;
+  --bg:#f3f6fa;
+  --white:#fff;
+  --text:#26364a;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+header {
+  background:var(--dark);
+  color:white;
+  padding:22px 18px;
+}
+header h1 {margin:0;font-size:25px}
+header p {margin:7px 0 0;color:#c8d7e8}
+nav {
+  display:flex;
+  gap:8px;
+  padding:12px;
+  background:white;
+  overflow-x:auto;
+  position:sticky;
+  top:0;
+  z-index:2;
+}
+nav button {
+  border:0;
+  background:#eaf1f8;
+  padding:11px 14px;
+  border-radius:8px;
+  white-space:nowrap;
+  color:var(--dark);
+  font-weight:bold;
+}
+nav button.active {background:var(--blue);color:white}
+main {max-width:900px;margin:auto;padding:16px}
+.card {
+  background:white;
+  border-radius:13px;
+  padding:18px;
+  margin-bottom:16px;
+  box-shadow:0 2px 9px #172b3d12;
+}
+h2 {font-size:20px;margin-top:0;color:var(--dark)}
+h3 {font-size:16px;color:var(--blue)}
+label {
+  display:block;
+  font-size:14px;
+  font-weight:bold;
+  margin:13px 0 6px;
+}
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:7px;
+  font-size:15px;
+  background:white;
+}
+textarea {min-height:75px;resize:vertical}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+button.primary {
+  background:var(--blue);
+  color:white;
+  border:0;
+  padding:13px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  margin-top:15px;
+}
+button.secondary {
+  background:#e8eef5;
+  color:var(--dark);
+  border:0;
+  padding:12px;
+  border-radius:8px;
+  margin:5px;
+}
+.section {display:none}
+.section.active {display:block}
+.stat {
+  background:#eaf3fb;
+  padding:16px;
+  border-radius:10px;
+}
+.stat strong {font-size:25px;color:var(--blue)}
+#report {
+  white-space:pre-wrap;
+  line-height:1.6;
+  background:#f7f9fc;
+  padding:14px;
+  border-radius:8px;
+}
+.note {font-size:12px;color:#64748b;line-height:1.5}
+footer {text-align:center;padding:20px;color:#64748b}
+@media(max-width:520px) {
+  .grid {grid-template-columns:1fr}
+}
+@media print {
+  nav,header,.no-print,footer {display:none!important}
+  body {background:white}
+  .card {box-shadow:none}
+  #report {background:white}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🩺 PhysioTrack</h1>
+  <p>Physiotherapy Assessment & Rehabilitation Toolkit</p>
+</header>
+
+<nav>
+  <button class="active" onclick="showTab('home',this)">Dashboard</button>
+  <button onclick="showTab('patient',this)">Patient</button>
+  <button onclick="showTab('assessment',this)">Assessment</button>
+  <button onclick="showTab('rehab',this)">Rehabilitation</button>
+  <button onclick="showTab('reportTab',this)">Report</button>
+</nav>
+
+<main>
+
+<section id="home" class="section active">
+  <div class="card">
+    <h2>Welcome to PhysioTrack 👋</h2>
+    <p>Your simple physiotherapy clinical documentation toolkit.</p>
+    <div class="grid">
+      <div class="stat">
+        <strong>01</strong>
+        <p>Patient profile</p>
+      </div>
+      <div class="stat">
+        <strong>02</strong>
+        <p>Clinical assessment</p>
+      </div>
+      <div class="stat">
+        <strong>03</strong>
+        <p>Rehabilitation plan</p>
+      </div>
+      <div class="stat">
+        <strong>04</strong>
+        <p>Clinical report</p>
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Getting started</h2>
+    <p>Enter patient details, document examination findings and prepare a report.</p>
+    <button class="primary" onclick="showTab('patient',document.querySelectorAll('nav button')[1])">
+      Start assessment →
+    </button>
+  </div>
+  <div class="card">
+    <h3>Clinical reminder</h3>
+    <p class="note">Always perform assessments according to the patient's condition, clinical guidelines and professional supervision.</p>
+  </div>
+</section>
+
+<section id="patient" class="section">
+  <div class="card">
+    <h2>Patient Information</h2>
+    <label>Patient ID (use a non-identifying code)</label>
+    <input id="pid" placeholder="Example: PT001">
+    <div class="grid">
+      <div>
+        <label>Age</label>
+        <input id="age" type="number" min="0" placeholder="Age">
+      </div>
+      <div>
+        <label>Sex</label>
+        <select id="sex">
+          <option value="">Select</option>
+          <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+      </div>
+    </div>
+    <label>Date of assessment</label>
+    <input id="date" type="date">
+    <label>Medical diagnosis</label>
+    <input id="diagnosis" placeholder="Enter diagnosis">
+    <label>Chief complaints</label>
+    <textarea id="complaints" placeholder="Pain, weakness, difficulty walking..."></textarea>
+    <label>History of present illness (HOPI)</label>
+    <textarea id="hopi" placeholder="Onset, duration, progression and aggravating factors..."></textarea>
+  </div>
+</section>
+
+<section id="assessment" class="section">
+  <div class="card">
+    <h2>Clinical Assessment</h2>
+    <label>Pain score (NPRS: 0–10)</label>
+    <input id="pain" type="number" min="0" max="10" placeholder="0 = no pain, 10 = worst pain">
+    <label>Range of Motion (ROM)</label>
+    <div class="grid">
+      <div>
+        <label>Joint</label>
+        <input id="joint" placeholder="Example: Knee">
+      </div>
+      <div>
+        <label>Movement</label>
+        <input id="movement" placeholder="Example: Flexion">
+      </div>
+      <div>
+        <label>Active ROM (degrees)</label>
+        <input id="arom" type="number" placeholder="Degrees">
+      </div>
+      <div>
+        <label>Passive ROM (degrees)</label>
+        <input id="prom" type="number" placeholder="Degrees">
+      </div>
+    </div>
+    <label>Manual Muscle Testing (MMT)</label>
+    <select id="mmt">
+      <option value="">Select grade</option>
+      <option>0/5 - No contraction</option>
+      <option>1/5 - Trace contraction</option>
+      <option>2/5 - Full ROM with gravity eliminated</option>
+      <option>3/5 - Full ROM against gravity</option>
+      <option>4/5 - Against moderate resistance</option>
+      <option>5/5 - Normal strength</option>
+    </select>
+    <label>Muscle / movement tested</label>
+    <input id="muscle" placeholder="Example: Quadriceps">
+    <label>Other examination findings</label>
+    <textarea id="findings" placeholder="Posture, palpation, sensation, reflexes, balance..."></textarea>
+    <button class="primary" onclick="showTab('rehab',document.querySelectorAll('nav button')[3])">Next: Rehabilitation →</button>
+  </div>
+</section>
+
+<section id="rehab" class="section">
+  <div class="card">
+    <h2>Rehabilitation Plan</h2>
+    <label>Treatment goals</label>
+    <textarea id="goals" placeholder="Short-term and long-term goals"></textarea>
+    <label>Physiotherapy interventions</label>
+    <textarea id="treatment" placeholder="Exercise therapy, manual therapy, gait training..."></textarea>
+    <label>Home exercise programme</label>
+    <textarea id="home" placeholder="Exercise, frequency, repetitions and precautions"></textarea>
+    <label>Follow-up plan</label>
+    <textarea id="followup" placeholder="Reassessment and progression"></textarea>
+  </div>
+</section>
+
+<section id="reportTab" class="section">
+  <div class="card">
+    <h2>Clinical Report</h2>
+    <p>Generate a summary of the information entered above.</p>
+    <button class="primary no-print" onclick="generateReport()">Generate report</button>
+    <div id="report">Your report will appear here.</div>
+    <button class="secondary no-print" onclick="window.print()">Print / Save PDF</button>
+    <button class="secondary no-print" onclick="copyReport()">Copy report</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  PhysioTrack © 2026 | Built for physiotherapy education
+  <p class="note">Educational documentation tool. Not a diagnostic or treatment decision-making system. Avoid entering identifiable patient information.</p>
+</footer>
+
+<script>
+function showTab(id,button) {
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+  if(button) button.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+document.getElementById('date').value =
+  new Date().toISOString().slice(0,10);
+
+function val(id) {
+  return document.getElementById(id).value.trim() || 'Not entered';
+}
+
+function generateReport() {
+  const report = `
+PHYSIOTRACK - CLINICAL ASSESSMENT REPORT
+
+Patient ID: ${val('pid')}
+Age: ${val('age')}
+Sex: ${val('sex')}
+Date: ${val('date')}
+
+MEDICAL DIAGNOSIS
+${val('diagnosis')}
+
+CHIEF COMPLAINTS
+${val('complaints')}
+
+HISTORY OF PRESENT ILLNESS
+${val('hopi')}
+
+CLINICAL ASSESSMENT
+Pain (NPRS): ${val('pain')}/10
+Joint: ${val('joint')}
+Movement: ${val('movement')}
+Active ROM: ${val('arom')} degrees
+Passive ROM: ${val('prom')} degrees
+MMT: ${val('mmt')}
+Muscle tested: ${val('muscle')}
+
+Other findings:
+${val('findings')}
+
+REHABILITATION PLAN
+Goals:
+${val('goals')}
+
+Interventions:
+${val('treatment')}
+
+Home exercise programme:
+${val('home')}
+
+Follow-up:
+${val('followup')}
+
+Note: Educational documentation only. Clinical findings
+and treatment decisions require professional verification.
+`;
+  document.getElementById('report').textContent = report;
+}
+
+function copyReport() {
+  const text = document.getElementById('report').textContent;
+  if(text === 'Your report will appear here.') {
+    alert('Please generate your report first.');
+    return;
+  }
+  if(navigator.clipboard) {
+    navigator.clipboard.writeText(text)
+      .then(()=>alert('Report copied!'))
+      .catch(()=>alert('Please use Print / Save PDF instead.'));
+  } else {
+    alert('Please use Print / Save PDF instead.');
+  }
+}
+</script>
+
+</body>
+</html>
